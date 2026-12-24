@@ -42,3 +42,4 @@ repo/
 build/mvn-repo/
 build/temp-mvn-repo/
 /runs/
+src/test
