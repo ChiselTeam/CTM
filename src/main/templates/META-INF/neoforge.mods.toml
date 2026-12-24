@@ -6,3 +6,13 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="Cricket"
 description="A NeoForge connected-texture library for reusable CTM models, overlays, multiblock patterns, and datagen support."
+
+[[mixins]]
+config="ctm.mixins.json"
+
+[[dependencies.ctm]]
+modId="minecraft"
+type="required"
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"

@@ -14,6 +14,29 @@ CTM is a NeoForge library that provides advanced connected texture rendering for
 - **Fluent DataGen API**: Easily generate complex CTM model files.
 - **NeoForge Native**: Built from the ground up for NeoForge 26.1.2.
 
+## Experimental texture compatibility
+
+CTM offers two independent client options for Minecraft 26.1.2. Animation streaming keeps one GPU texture per selected non-interpolated sprite, or two for interpolation. Static batching limits how many temporary static sprite textures are staged together during an atlas upload. Both default to off.
+
+After starting the client once, edit `config/ctm-client.toml` in the instance directory. These are the defaults:
+
+```toml
+[textureCompat]
+streamAnimationFrames = false
+streamNamespaces = []
+streamSprites = []
+staticAtlasBatchSize = 0
+logTextureMetrics = false
+```
+
+To try streaming, enable `streamAnimationFrames` and add a namespace such as `example_mod` to `streamNamespaces` or a sprite ID such as `example_mod:block/clock` to `streamSprites`. Addon registration requests also make sprites eligible when the switch is enabled. To try batching separately, set `staticAtlasBatchSize` to a value from `1` to `4096`. `128` is a starting point for reproducing the original probe settings. `0` uses the stock static upload.
+
+Restart the client or use **F3+T** to apply changes. To roll back, set `streamAnimationFrames` to `false` and `staticAtlasBatchSize` to `0`, then reload. `logTextureMetrics` adds per-atlas counts, estimated frame texture bytes, and upload timings to the client log. These counts describe live texture objects and estimated pixel storage. Driver memory usage can differ.
+
+Addons can call `CTMAnimationStreaming.registerSprite(Identifier)` or `registerNamespace(String)` from NeoForge's `FMLClientSetupEvent`. That event completes before the initial resource reload on the supported 26.1.2 runtimes. Later registrations take effect on the next full reload.
+
+The atlas hooks target the Minecraft 26.1.2 renderer. They have been exercised on NeoForge 26.1.2.116 and 26.1.2.130. The mitigation remains experimental while the affected Intel setup is tested.
+
 ## Installation
 
 To use CTM in your development environment, add the following to your `build.gradle`:

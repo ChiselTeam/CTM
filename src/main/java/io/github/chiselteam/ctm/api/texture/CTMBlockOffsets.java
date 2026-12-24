@@ -67,7 +67,7 @@ public final class CTMBlockOffsets {
                 packet -> PacketDistributor.sendToPlayersTrackingChunk(level, chunk, packet)));
     }
 
-    /** Snapshot of valid offsets in a loaded chunk for watch synchronization. */
+    /** AnimationRegistrySnapshot of valid offsets in a loaded chunk for watch synchronization. */
     public static Map<BlockPos, BlockPos> getOffsets(ServerLevel level, ChunkPos chunk) {
         Map<BlockPos, BlockPos> result = new HashMap<>();
         for (var entry : data(level).inChunk(chunk)) {
